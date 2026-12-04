@@ -21,7 +21,13 @@ function sizes(ref) {
 
 export const Estilos = {
   render: () => {
-    const items = tokensUnder('text-styles').map((t) => {
+    // Orden: por familia de estilo y, dentro, de mayor a menor tamaño (tokens.json guarda el orden en que se crearon en Figma).
+    const GROUPS = ['Heading', 'Paragraph', 'Link', 'Number', 'Caption', 'Reading'];
+    const WEIGHTS = ['ExtraBold', 'Bold', 'SemiBold', 'Medium', 'Regular'];
+    const sizeOf = (t) => (t.path[2] === 'Decimal' ? 0 : Number((t.path[2].match(/\d+/) || [0])[0]));
+    const sorted = [...tokensUnder('text-styles')].sort((a, b) =>
+      GROUPS.indexOf(a.path[1]) - GROUPS.indexOf(b.path[1]) || sizeOf(b) - sizeOf(a) || WEIGHTS.indexOf(a.path.at(-1)) - WEIGHTS.indexOf(b.path.at(-1)));
+    const items = sorted.map((t) => {
       const name = t.path.slice(1).join('/');
       const cls = 'lowi-text-' + slug(t.path.slice(1).join('-'));
       const group = t.path[1];
