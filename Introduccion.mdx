@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introducción" />
+
+# Lowi Design System
+
+Este Storybook documenta el sistema de diseño de Lowi en código. Recoge los mismos **tokens** y **componentes** que hay en Figma (Lowi · Foundations y Lowi · Components), para que diseño y desarrollo trabajen con las mismas referencias.
+
+## Qué hay aquí
+
+- **Fundamentos:** color, tipografía, espaciado, elevación e interacción. Las páginas se generan a partir de `tokens.json`, así que siempre muestran los valores actuales.
+- **Componentes:** componentes construidos solo con tokens, con sus variantes y estados. El primero es **Button**.
+
+## Cómo usar los tokens
+
+Importa `tokens.css` una vez en la aplicación y usa las variables:
+
+```css
+.mi-tarjeta {
+  background: var(--lowi-background-surface-default);
+  color: var(--lowi-foreground-content-default);
+  padding: var(--lowi-spacing-6);
+  border-radius: var(--lowi-radius-lg);
+}
+```
+
+Los valores base son de Desktop. En Tablet (≤1023 px) y Mobile (≤767 px) `tokens.css` cambia solo lo que varía, por ejemplo los tamaños de texto y el espaciado de página.
+
+## Reglas básicas
+
+1. **Solo tokens de tema.** Nunca un color en hexadecimal ni un primitivo (`--lowi-red-600`, `--lowi-neutral-950`…).
+2. **Sin modo oscuro.** Sobre fondo negro se usan los tokens `inverse` y la variante oscura de cada componente.
+3. **Tipografía con sus clases** `.lowi-text-*`, sin componer familia, tamaño e interlineado a mano.
+4. **Accesibilidad:** cada color indica su pareja y su contraste. Texto ≥4,5:1; iconos, bordes de controles y texto grande ≥3:1.
+
+## De dónde salen los tokens
+
+`tokens.json` (formato DTCG) y `tokens.css` se generan desde Figma › Lowi · Foundations. No se editan a mano: si algo cambia, se cambia en Figma y se regeneran los dos archivos.
+
+## Probar los tamaños responsive
+
+Usa el selector de viewport de la barra superior: **Desktop · 1280**, **Tablet · 768** y **Mobile · 360**.

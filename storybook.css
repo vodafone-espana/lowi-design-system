@@ -1,0 +1,22 @@
+/* Estilos solo para las páginas de documentación de Storybook (no forman parte del sistema). */
+.sb-page { font-family: var(--lowi-font-family-poppins); color: var(--lowi-foreground-content-default); max-width: 1100px; }
+.sb-page h2 { font-size: 24px; line-height: 1.3; font-weight: 600; margin: 32px 0 8px; }
+.sb-page h2:first-child { margin-top: 0; }
+.sb-lead { color: var(--lowi-foreground-content-secondary); font-size: 14px; line-height: 1.5; margin: 0 0 16px; max-width: 760px; }
+.sb-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+.sb-table th { text-align: left; font-weight: 600; color: var(--lowi-foreground-content-secondary); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--lowi-border-divider-default); }
+.sb-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--lowi-border-divider-subtle); vertical-align: top; }
+.sb-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--lowi-foreground-content-secondary); overflow-wrap: anywhere; }
+.sb-name { font-weight: 600; }
+.sb-swatch { width: 56px; height: 40px; border-radius: 8px; border: 1px solid var(--lowi-border-divider-subtle); background-image: linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%); background-size: 10px 10px; background-position: 0 0,0 5px,5px -5px,-5px 0; position: relative; overflow: hidden; }
+.sb-swatch > span { position: absolute; inset: 0; }
+.sb-muted { color: var(--lowi-foreground-content-secondary); }
+.sb-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 500px; background: var(--lowi-background-surface-subtle); margin-right: 4px; }
+.sb-grid { display: grid; gap: 16px; }
+.sb-card { background: var(--lowi-background-surface-subtle); border-radius: 12px; padding: 16px; }
+.sb-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.sb-bar { height: 16px; background: var(--lowi-background-surface-brand); border-radius: 4px; }
+.sb-dark { background: var(--lowi-background-inverse-surface-default); color: var(--lowi-foreground-inverse-content-default); border-radius: 12px; padding: 24px; }
+.sb-light { background: var(--lowi-background-surface-default); border: 1px solid var(--lowi-border-divider-subtle); border-radius: 12px; padding: 24px; }
+.sb-label { font-size: 12px; font-weight: 600; color: var(--lowi-foreground-content-secondary); margin-bottom: 8px; }
+.sb-dark .sb-label { color: var(--lowi-foreground-inverse-content-secondary); }
