@@ -16,6 +16,10 @@
 }
 .lowi-checkbox--lg .lowi-checkbox__label { font-size: var(--lowi-paragraph-size-4-font-size); line-height: var(--lowi-paragraph-size-4-line-height); }
 .lowi-checkbox__input:checked + .lowi-checkbox__box { color: var(--lowi-foreground-status-success); }
+/* Marcada: casilla con marca (checks / check-square), no solo cambio de color (WCAG 1.4.1) */
+.lowi-checkbox__box .is-on { display: none; }
+.lowi-checkbox__input:checked + .lowi-checkbox__box .is-on { display: block; }
+.lowi-checkbox__input:checked + .lowi-checkbox__box .is-off { display: none; }
 .lowi-checkbox__input:focus-visible + .lowi-checkbox__box { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
 .lowi-checkbox__input:disabled ~ * { color: var(--lowi-foreground-content-disabled); }
 .lowi-checkbox__row:has(.lowi-checkbox__input:disabled) { cursor: not-allowed; }

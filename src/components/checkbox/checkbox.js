@@ -1,4 +1,4 @@
-import { icon } from '../icons.js';
+import { ICONS } from '../icons.js';
 let n = 0;
 /**
  * Casilla Lowi.
@@ -10,7 +10,7 @@ export function createCheckbox({ label = 'Acepto las condiciones', size = '01', 
   el.className = ['lowi-checkbox', size === '02' && 'lowi-checkbox--lg', error && 'is-error'].filter(Boolean).join(' ');
   el.innerHTML = `<label class="lowi-checkbox__row" for="${id}">
       <input class="lowi-checkbox__input" type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} ${error ? `aria-invalid="true" aria-describedby="${id}-err"` : ''}>
-      ${icon('checkbox/default', 'lowi-icon lowi-checkbox__box')}
+      <span class="lowi-icon lowi-checkbox__box"><span class="is-off">${ICONS['checkbox/default']}</span><span class="is-on">${ICONS['checks/check-square']}</span></span>
       <span class="lowi-checkbox__label">${label}</span>
     </label>${error ? `<span class="lowi-checkbox__error" id="${id}-err">${error}</span>` : ''}`;
   return el;
