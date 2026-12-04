@@ -1,0 +1,33 @@
+/*
+ * Lowi · Tag — etiqueta con texto e icono opcional (Figma › Lowi · Components › Tag).
+ * .lowi-tag + color (--yellow, --red, --dark-blue, --light-blue, --green, --light-green, --purple, --black, --white) + --small
+ * No es un botón: no es interactiva.
+ */
+.lowi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lowi-spacing-2);
+  padding: var(--lowi-spacing-1) var(--lowi-spacing-5);
+  border-radius: var(--lowi-radius-lg);
+  background: var(--lowi-accent-yellow);
+  color: var(--lowi-foreground-content-default);
+  font-family: var(--lowi-font-family-poppins);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+}
+.lowi-tag .lowi-icon { width: var(--lowi-icon-md); height: var(--lowi-icon-md); }
+.lowi-tag--small { padding: var(--lowi-spacing-1) var(--lowi-spacing-4); font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
+
+/* Fondos claros: texto negro */
+.lowi-tag--yellow { background: var(--lowi-accent-yellow); color: var(--lowi-foreground-content-default); }
+.lowi-tag--light-green { background: var(--lowi-accent-light-green); color: var(--lowi-foreground-content-default); }
+.lowi-tag--light-blue { background: var(--lowi-accent-light-blue); color: var(--lowi-foreground-content-default); }
+.lowi-tag--white { background: var(--lowi-background-surface-default); color: var(--lowi-foreground-content-default); }
+/* Fondos oscuros: texto blanco */
+.lowi-tag--red { background: var(--lowi-accent-red); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tag--dark-blue { background: var(--lowi-accent-dark-blue); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tag--green { background: var(--lowi-accent-green); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tag--purple { background: var(--lowi-accent-purple); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tag--black { background: var(--lowi-background-inverse-surface-default); color: var(--lowi-foreground-inverse-content-default); }

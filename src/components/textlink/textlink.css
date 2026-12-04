@@ -1,0 +1,39 @@
+/*
+ * Lowi · Textlink — enlace de texto (Figma › Lowi · Components › Links).
+ * .lowi-textlink + --lg (Size=Lg) + --inverse (Style=Dark) + --icon-left (Icon position=Left)
+ * Estados: :hover (solo con ratón), :focus-visible, [aria-disabled="true"].
+ */
+.lowi-textlink {
+  --tl-color: var(--lowi-foreground-content-default);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lowi-spacing-1);
+  color: var(--tl-color);
+  font-family: var(--lowi-font-family-poppins);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: var(--lowi-radius-sm);
+  cursor: pointer;
+}
+.lowi-textlink--lg { font-size: var(--lowi-paragraph-size-4-font-size); line-height: var(--lowi-paragraph-size-4-line-height); }
+.lowi-textlink--icon-left { flex-direction: row-reverse; }
+.lowi-textlink .lowi-icon { width: var(--lowi-icon-sm); height: var(--lowi-icon-sm); }
+.lowi-textlink:focus-visible, .lowi-textlink.is-focus { outline: var(--lowi-stroke-md) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-textlink[aria-disabled='true'] { --tl-color: var(--lowi-foreground-content-disabled); cursor: not-allowed; pointer-events: none; }
+@media (hover: hover) {
+  .lowi-textlink:not([aria-disabled='true']):hover { --tl-color: var(--lowi-foreground-content-brand); }
+}
+.lowi-textlink.is-hover { --tl-color: var(--lowi-foreground-content-brand); }
+
+/* Sobre fondo negro */
+.lowi-textlink--inverse { --tl-color: var(--lowi-foreground-content-on-brand); }
+.lowi-textlink--inverse:focus-visible, .lowi-textlink--inverse.is-focus { outline-color: var(--lowi-border-inverse-control-focus); }
+.lowi-textlink--inverse[aria-disabled='true'] { --tl-color: var(--lowi-foreground-inverse-content-secondary); }
+@media (hover: hover) {
+  .lowi-textlink--inverse:not([aria-disabled='true']):hover { --tl-color: var(--lowi-foreground-inverse-content-secondary); }
+}
+.lowi-textlink--inverse.is-hover { --tl-color: var(--lowi-foreground-inverse-content-secondary); }

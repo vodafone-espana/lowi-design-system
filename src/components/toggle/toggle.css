@@ -1,0 +1,36 @@
+/*
+ * Lowi · Toggle switch (Figma › Lowi · Components › Controllers › Toggle switch).
+ * <button role="switch" aria-checked> · aplica el cambio al momento, sin «Guardar».
+ */
+.lowi-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: var(--lowi-stroke-md) solid var(--lowi-background-action-primary-default);
+  border-radius: var(--lowi-radius-xl);
+  background: var(--lowi-background-surface-default);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.lowi-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lowi-spacing-1) - var(--lowi-stroke-md));
+  width: var(--lowi-icon-lg);
+  height: var(--lowi-icon-lg);
+  border-radius: var(--lowi-radius-pill);
+  background: var(--lowi-background-action-primary-default);
+  transform: translateY(-50%);
+  transition: left 0.15s, background-color 0.15s;
+}
+.lowi-toggle[aria-checked='true'] { background: var(--lowi-accent-green); border-color: var(--lowi-accent-green); }
+.lowi-toggle[aria-checked='true']::after { left: calc(100% - var(--lowi-icon-lg) - var(--lowi-spacing-1) + var(--lowi-stroke-md)); background: var(--lowi-background-surface-default); }
+.lowi-toggle:focus-visible { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-toggle:disabled { cursor: not-allowed; }
+.lowi-toggle:disabled:not([aria-checked='true']) { background: var(--lowi-background-surface-subtle); border-color: var(--lowi-background-action-primary-disabled); }
+.lowi-toggle:disabled:not([aria-checked='true'])::after { background: var(--lowi-background-action-primary-disabled); }
+.lowi-toggle:disabled[aria-checked='true'] { opacity: var(--lowi-opacity-disabled); }

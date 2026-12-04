@@ -1,0 +1,28 @@
+/*
+ * Lowi · Radiobutton (Figma › Lowi · Components › Controllers › Radiobutton).
+ * <label class="lowi-radio"> con <input type="radio"> nativo oculto. --box = Box=On (opción en caja) · .is-error = State Error
+ */
+.lowi-radio { display: flex; flex-direction: column; gap: var(--lowi-spacing-1); font-family: var(--lowi-font-family-poppins); }
+.lowi-radio__row { display: inline-flex; align-items: center; gap: var(--lowi-spacing-2); cursor: pointer; position: relative; border-radius: var(--lowi-radius-md); }
+.lowi-radio__input { position: absolute; opacity: 0; width: var(--lowi-icon-lg); height: var(--lowi-icon-lg); margin: 0; cursor: inherit; }
+.lowi-radio__dot { color: var(--lowi-foreground-content-default); border-radius: var(--lowi-radius-pill); }
+.lowi-radio__dot .is-on { display: none; }
+.lowi-radio__input:checked + .lowi-radio__dot .is-on { display: block; }
+.lowi-radio__input:checked + .lowi-radio__dot .is-off { display: none; }
+.lowi-radio__label {
+  color: var(--lowi-foreground-content-default);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+}
+.lowi-radio__input:focus-visible + .lowi-radio__dot { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-radio__input:disabled ~ * { color: var(--lowi-foreground-content-disabled); }
+.lowi-radio__row:has(.lowi-radio__input:disabled) { cursor: not-allowed; }
+.lowi-radio.is-error .lowi-radio__dot { color: var(--lowi-status-error); }
+.lowi-radio__error { color: var(--lowi-foreground-status-error); font-size: var(--lowi-paragraph-size-3-font-size); line-height: var(--lowi-paragraph-size-3-line-height); }
+
+/* Box=On: la opción va en una caja con borde */
+.lowi-radio--box .lowi-radio__row { display: flex; padding: var(--lowi-spacing-4); border: var(--lowi-stroke-sm) solid var(--lowi-border-divider-default); }
+.lowi-radio--box .lowi-radio__row:has(.lowi-radio__input:checked) { border-color: var(--lowi-border-divider-strong); }
+.lowi-radio--box .lowi-radio__row:has(.lowi-radio__input:disabled) { border-color: var(--lowi-background-action-primary-disabled); }
