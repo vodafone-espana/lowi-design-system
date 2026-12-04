@@ -15,7 +15,8 @@ function groups() {
     (out[group] ||= []).push({ name, rel, svg });
   }
   for (const g of Object.values(out)) g.sort((a, b) => a.name.localeCompare(b.name));
-  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+  const isF = (g) => (/^feature\b/i.test(g) ? 1 : 0);
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => isF(a) - isF(b) || a.localeCompare(b)));
 }
 
 export default {
@@ -27,12 +28,13 @@ export default {
 
 export const Libreria = {
   name: 'Librería',
-  args: { size: 24, filtro: '' },
+  args: { size: 24, featureSize: 48, filtro: '' },
   argTypes: {
-    size: { control: 'inline-radio', options: [16, 20, 24, 32], description: 'Tamaño (tokens Icon/sm, md, lg, xl)' },
+    size: { control: 'inline-radio', options: [16, 20, 24, 32], description: 'Iconos de sistema (tokens Icon/sm, md, lg, xl)' },
+    featureSize: { control: 'inline-radio', options: [36, 48, 80, 120], description: 'Iconos Feature (tokens Icon/feature-sm, md, lg, xl)' },
     filtro: { control: 'text', description: 'Buscar por nombre' },
   },
-  render: ({ size, filtro }) => {
+  render: ({ size, featureSize, filtro }) => {
     const all = groups();
     const q = (filtro || '').toLowerCase().trim();
     const count = Object.values(all).flat().length;
@@ -42,15 +44,18 @@ export const Libreria = {
     const sections = Object.entries(all).map(([group, icons]) => {
       const list = icons.filter((i) => !q || i.rel.toLowerCase().includes(q));
       if (!list.length) return '';
+      // Los iconos Feature (carpeta icons/feature) son a color: se respetan sus colores y se muestran a su tamaño.
+      const feature = /^feature\b/i.test(group);
+      const px = feature ? featureSize : size;
       const cells = list.map((i) => {
         // Los iconos de sistema vienen en #0D0D0D: se pasan a currentColor para que hereden el color del texto.
-        const svg = i.svg.replace(/fill="#0D0D0D"/gi, 'fill="currentColor"').replace(/stroke="#0D0D0D"/gi, 'stroke="currentColor"');
-        return `<div style="width:112px;text-align:center" title="${esc(i.rel)}">
-          <div style="height:56px;display:flex;align-items:center;justify-content:center"><span style="display:inline-flex;width:${size}px;height:${size}px">${svg.replace(/<svg([^>]*)>/, (m, attrs) => `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, '')} width="${size}" height="${size}">`)}</span></div>
+        const svg = feature ? i.svg : i.svg.replace(/fill="#0D0D0D"/gi, 'fill="currentColor"').replace(/stroke="#0D0D0D"/gi, 'stroke="currentColor"');
+        return `<div style="width:${Math.max(112, px + 24)}px;text-align:center" title="${esc(i.rel)}">
+          <div style="height:${Math.max(56, px + 16)}px;display:flex;align-items:center;justify-content:center"><span style="display:inline-flex;width:${px}px;height:${px}px">${svg.replace(/<svg([^>]*)>/, (m, attrs) => `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, '')} width="${px}" height="${px}">`)}</span></div>
           <div class="sb-code" style="font-size:11px">${esc(i.name)}</div></div>`;
       }).join('');
       return `<h2 style="font-size:18px">${esc(group)} <span class="sb-muted" style="font-size:13px;font-weight:400">${list.length}</span></h2><div class="sb-row" style="gap:8px">${cells}</div>`;
     }).join('');
-    return `<div class="sb-page"><h2>Iconos</h2><p class="sb-lead">${count} iconos de Lowi · Icons. Usa el control «size» para verlos a 16, 20, 24 o 32 px y «filtro» para buscar.</p>${sections}</div>`;
+    return `<div class="sb-page"><h2>Iconos</h2><p class="sb-lead">${count} iconos de Lowi · Icons. Usa «size» (sistema), «featureSize» (iconos Feature) y «filtro» para buscar.</p>${sections}</div>`;
   },
 };
