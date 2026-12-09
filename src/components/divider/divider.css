@@ -1,5 +1,12 @@
-/* Lowi · Divider — línea divisoria (Figma › Lowi · Components › Divider). Para separar contenido, no para crear espacio. */
-.lowi-divider { border: 0; margin: 0; flex: none; background: var(--lowi-border-divider-strong); }
+/*
+ * Lowi · Divider — línea divisoria (Figma › Lowi · Components › Divider). Para separar contenido, no para crear espacio.
+ * .lowi-divider + --horizontal | --vertical + color --subtle | --default | --strong (por defecto) + --inverse (Style=Dark)
+ * En Dark solo hay Default y Strong (no existe token Inverse/Divider/subtle).
+ */
+.lowi-divider { --dv-color: var(--lowi-border-divider-strong); border: 0; margin: 0; flex: none; background: var(--dv-color); }
 .lowi-divider--horizontal { width: 100%; height: var(--lowi-stroke-sm); }
 .lowi-divider--vertical { width: var(--lowi-stroke-sm); align-self: stretch; min-height: 1em; }
-.lowi-divider--inverse { background: var(--lowi-background-surface-default); }
+.lowi-divider--subtle { --dv-color: var(--lowi-border-divider-subtle); }
+.lowi-divider--default { --dv-color: var(--lowi-border-divider-default); }
+.lowi-divider--inverse { --dv-color: var(--lowi-border-inverse-divider-strong); }
+.lowi-divider--inverse.lowi-divider--default { --dv-color: var(--lowi-border-inverse-divider-default); }
