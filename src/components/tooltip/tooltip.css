@@ -1,0 +1,66 @@
+/*
+ * Lowi · Tooltip — mensaje breve al pasar o enfocar un elemento (Figma › Lowi · Components › Tooltip).
+ * .lowi-tooltip + --dark (Style=Dark: caja blanca, para fondos oscuros)
+ * Flecha: data-arrow="left|right|up-left|up-center|up-right|down-left|down-center|down-right"
+ * .lowi-tooltip-anchor: envuelve el disparador y coloca el tooltip encima (o debajo con data-placement="bottom").
+ */
+.lowi-tooltip {
+  --tt-bg: var(--lowi-foreground-content-secondary);
+  --tt-fg: var(--lowi-foreground-inverse-content-default);
+  --tt-arrow: 16px;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 240px;
+  padding: var(--lowi-spacing-4);
+  border-radius: var(--lowi-radius-sm);
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  font-family: var(--lowi-font-family-poppins);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-2-font-size);
+  line-height: var(--lowi-paragraph-size-2-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  /* drop-shadow para que la sombra Shadow/Center también rodee la flecha */
+  filter: drop-shadow(var(--lowi-shadow-center-x) var(--lowi-shadow-center-y) calc(var(--lowi-shadow-center-blur) / 2) var(--lowi-shadow-center-color));
+}
+.lowi-tooltip--dark { --tt-bg: var(--lowi-foreground-inverse-content-default); --tt-fg: var(--lowi-foreground-content-default); }
+
+/* Flecha: un cuadrado girado del mismo color que la caja */
+.lowi-tooltip[data-arrow]::before {
+  content: '';
+  position: absolute;
+  width: var(--tt-arrow);
+  height: var(--tt-arrow);
+  background: var(--tt-bg);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.lowi-tooltip[data-arrow^='up']::before { top: calc(var(--tt-arrow) / -2); }
+.lowi-tooltip[data-arrow^='down']::before { bottom: calc(var(--tt-arrow) / -2); }
+.lowi-tooltip[data-arrow$='-left']::before { left: var(--lowi-spacing-5); }
+.lowi-tooltip[data-arrow$='-center']::before { left: calc(50% - var(--tt-arrow) / 2); }
+.lowi-tooltip[data-arrow$='-right']::before { right: var(--lowi-spacing-5); }
+.lowi-tooltip[data-arrow='left']::before { left: calc(var(--tt-arrow) / -2); top: calc(50% - var(--tt-arrow) / 2); }
+.lowi-tooltip[data-arrow='right']::before { right: calc(var(--tt-arrow) / -2); top: calc(50% - var(--tt-arrow) / 2); }
+
+/* Uso real: el tooltip aparece al pasar el ratón o al enfocar el disparador */
+.lowi-tooltip-anchor { position: relative; display: inline-flex; }
+.lowi-tooltip-anchor > .lowi-tooltip {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + var(--tt-arrow));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+}
+.lowi-tooltip-anchor[data-placement='bottom'] > .lowi-tooltip { bottom: auto; top: calc(100% + var(--tt-arrow)); }
+.lowi-tooltip-anchor > .lowi-tooltip[hidden] { display: none; }
+.lowi-tooltip-trigger {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--lowi-target-min); min-height: var(--lowi-target-min);
+  padding: 0; border: 0; background: none; color: var(--lowi-foreground-content-default);
+  border-radius: var(--lowi-radius-sm); cursor: pointer;
+}
+.lowi-tooltip-trigger:focus-visible { outline: var(--lowi-stroke-md) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }

@@ -1,0 +1,44 @@
+/*
+ * Lowi · Breadcrumbs — ruta de navegación (Figma › Lowi · Components › Breadcrumbs).
+ * .lowi-breadcrumbs + --inverse (Style=Dark)
+ * Desktop: ruta completa (con más de 6 niveles se recorta con «…»).
+ * Tablet y Mobile (hasta 1023 px): solo «‹ nivel anterior».
+ */
+.lowi-breadcrumbs {
+  --bc-link: var(--lowi-foreground-content-brand);
+  --bc-text: var(--lowi-foreground-content-default);
+  --bc-icon: var(--lowi-foreground-content-default);
+  padding: var(--lowi-spacing-4) var(--lowi-spacing-5);
+  font-family: var(--lowi-font-family-poppins);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+}
+.lowi-breadcrumbs--inverse { --bc-link: var(--lowi-foreground-content-on-brand); --bc-text: var(--lowi-foreground-content-on-brand); --bc-icon: var(--lowi-foreground-inverse-content-default); }
+.lowi-breadcrumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lowi-spacing-3); margin: 0; padding: 0; list-style: none; }
+.lowi-breadcrumbs__item { display: inline-flex; align-items: center; gap: var(--lowi-spacing-3); }
+.lowi-breadcrumbs .lowi-icon { width: var(--lowi-icon-lg); height: var(--lowi-icon-lg); color: var(--bc-icon); }
+.lowi-breadcrumbs__link, .lowi-breadcrumbs__more {
+  color: var(--bc-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: var(--lowi-radius-sm);
+}
+.lowi-breadcrumbs__more { padding: 0; border: 0; background: none; cursor: pointer; }
+.lowi-breadcrumbs__link:focus-visible, .lowi-breadcrumbs__more:focus-visible { outline: var(--lowi-stroke-md) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-breadcrumbs--inverse .lowi-breadcrumbs__link:focus-visible, .lowi-breadcrumbs--inverse .lowi-breadcrumbs__more:focus-visible { outline-color: var(--lowi-border-inverse-control-focus); }
+.lowi-breadcrumbs__current { color: var(--bc-text); }
+.lowi-breadcrumbs__back { display: none; }
+
+/* Tablet y Mobile: solo el enlace al nivel anterior, con chevron a la izquierda */
+@media (max-width: 1023px) {
+  .lowi-breadcrumbs__item:not(.is-parent) { display: none; }
+  .lowi-breadcrumbs__item.is-parent > .lowi-breadcrumbs__sep { display: none; }
+  .lowi-breadcrumbs__back { display: inline-flex; }
+}
+/* Para enseñar la versión móvil dentro de Storybook sin cambiar el ancho de la ventana */
+.lowi-breadcrumbs.is-mobile .lowi-breadcrumbs__item:not(.is-parent) { display: none; }
+.lowi-breadcrumbs.is-mobile .lowi-breadcrumbs__item.is-parent > .lowi-breadcrumbs__sep { display: none; }
+.lowi-breadcrumbs.is-mobile .lowi-breadcrumbs__back { display: inline-flex; }

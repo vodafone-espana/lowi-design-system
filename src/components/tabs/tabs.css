@@ -1,0 +1,82 @@
+/*
+ * Lowi · Tabs — pestañas para cambiar entre secciones de una misma página (Figma › Lowi · Components › Tabs).
+ * .lowi-tabs--main (Tabs Main: píldoras dentro de una caja redondeada)
+ * .lowi-tabs--secondary (Tabs Secondary: botones unidos) + --inverse (Style=Dark)
+ * La pestaña seleccionada lleva aria-selected="true". .is-hover solo sirve para mostrar el estado en Storybook.
+ */
+.lowi-tabs { font-family: var(--lowi-font-family-poppins); }
+.lowi-tabs__list { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.lowi-tabs__tab {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 0 auto;
+  margin: 0; border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font-family: inherit;
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  color: var(--lowi-foreground-content-default);
+}
+.lowi-tabs__tab[aria-selected='true'] { font-weight: var(--lowi-font-weight-semibold); }
+.lowi-tabs__tab:focus-visible { outline: var(--lowi-stroke-md) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); position: relative; z-index: 1; }
+.lowi-tabs__panel:focus-visible { outline: var(--lowi-stroke-md) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+
+/* Tabs Main */
+.lowi-tabs--main .lowi-tabs__list {
+  display: inline-flex;
+  gap: var(--lowi-spacing-1);
+  padding: var(--lowi-spacing-1);
+  border-radius: var(--lowi-radius-xl);
+  background: var(--lowi-background-surface-default);
+  box-shadow: inset 0 0 0 var(--lowi-stroke-md) var(--lowi-border-divider-strong);
+}
+.lowi-tabs--main .lowi-tabs__tab {
+  min-width: 146px;
+  min-height: 40px;
+  padding: 0 var(--lowi-spacing-3);
+  border-radius: var(--lowi-radius-xl);
+  background: var(--lowi-background-surface-default);
+}
+.lowi-tabs--main .lowi-tabs__tab[aria-selected='true'] { background: var(--lowi-background-action-primary-active); color: var(--lowi-foreground-inverse-content-default); }
+@media (hover: hover) {
+  .lowi-tabs--main .lowi-tabs__tab[aria-selected='false']:hover { background: var(--lowi-border-control-focus); color: var(--lowi-foreground-inverse-content-default); }
+}
+.lowi-tabs--main .lowi-tabs__tab.is-hover { background: var(--lowi-border-control-focus); color: var(--lowi-foreground-inverse-content-default); }
+@media (max-width: 1023px) {
+  .lowi-tabs--main .lowi-tabs__tab { min-width: 110px; }
+}
+
+/* Tabs Secondary */
+.lowi-tabs--secondary {
+  --ts-bg: var(--lowi-background-surface-default);
+  --ts-fg: var(--lowi-foreground-content-default);
+  --ts-border: var(--lowi-border-divider-strong);
+  --ts-bg-on: var(--lowi-background-action-primary-default);
+  --ts-fg-on: var(--lowi-foreground-inverse-content-default);
+  --ts-border-on: var(--lowi-border-divider-strong);
+}
+.lowi-tabs--secondary.lowi-tabs--inverse {
+  --ts-bg: var(--lowi-background-inverse-action-primary-default);
+  --ts-border: var(--lowi-foreground-inverse-content-secondary);
+  --ts-bg-on: var(--lowi-background-action-primary-active);
+  --ts-fg-on: var(--lowi-foreground-content-on-brand);
+  --ts-border-on: var(--lowi-foreground-content-brand);
+}
+.lowi-tabs--secondary .lowi-tabs__list { display: inline-flex; padding: var(--lowi-spacing-1); }
+.lowi-tabs--secondary .lowi-tabs__tab {
+  min-width: 100px;
+  padding: var(--lowi-spacing-1) var(--lowi-spacing-4);
+  background: var(--ts-bg);
+  color: var(--ts-fg);
+  box-shadow: inset 0 0 0 var(--lowi-stroke-sm) var(--ts-border);
+}
+.lowi-tabs--secondary .lowi-tabs__tab + .lowi-tabs__tab { margin-left: calc(var(--lowi-stroke-sm) * -1); }
+.lowi-tabs--secondary .lowi-tabs__tab:first-child { border-radius: var(--lowi-radius-sm) 0 0 var(--lowi-radius-sm); }
+.lowi-tabs--secondary .lowi-tabs__tab:last-child { border-radius: 0 var(--lowi-radius-sm) var(--lowi-radius-sm) 0; }
+.lowi-tabs--secondary .lowi-tabs__tab[aria-selected='true'] { background: var(--ts-bg-on); color: var(--ts-fg-on); box-shadow: inset 0 0 0 var(--lowi-stroke-sm) var(--ts-border-on); position: relative; }
+.lowi-tabs--inverse .lowi-tabs__tab:focus-visible { outline-color: var(--lowi-border-inverse-control-focus); }
+@media (max-width: 767px) {
+  .lowi-tabs--secondary .lowi-tabs__tab { padding-block: var(--lowi-spacing-2); }
+}
+
+.lowi-tabs__panel { padding-top: var(--lowi-spacing-5); font-size: var(--lowi-paragraph-size-3-font-size); line-height: var(--lowi-paragraph-size-3-line-height); color: var(--lowi-foreground-content-default); border-radius: var(--lowi-radius-sm); }

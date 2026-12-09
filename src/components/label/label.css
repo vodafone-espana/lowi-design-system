@@ -1,0 +1,44 @@
+/*
+ * Lowi · Label — etiqueta de color para destacar una novedad u oferta (Figma › Lowi · Components › Label).
+ * .lowi-label + color (--yellow, --blue, --purple, --green, --red, --light-blue, --light-green, --white, --black) + --shadow
+ * .lowi-counter-label: misma caja con una cuenta atrás («Termina en 02 días 10 h 30 m»).
+ * No es interactiva.
+ */
+.lowi-label, .lowi-counter-label {
+  --lb-bg: var(--lowi-accent-yellow);
+  --lb-fg: var(--lowi-foreground-content-default);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lowi-spacing-1);
+  padding: var(--lowi-spacing-2) var(--lowi-spacing-5);
+  border-radius: var(--lowi-radius-lg);
+  background: var(--lb-bg);
+  color: var(--lb-fg);
+  font-family: var(--lowi-font-family-poppins);
+  font-weight: var(--lowi-font-weight-semibold);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  white-space: nowrap;
+}
+/* Breakpoint Mobile/Tablet: menos alto */
+@media (max-width: 1023px) {
+  .lowi-label, .lowi-counter-label { padding-block: var(--lowi-spacing-1); }
+}
+.lowi-label--shadow { box-shadow: var(--lowi-shadow-center-css); }
+
+/* Fondos claros: texto negro */
+.lowi-label--yellow { --lb-bg: var(--lowi-accent-yellow); }
+.lowi-label--light-blue { --lb-bg: var(--lowi-accent-light-blue); }
+.lowi-label--light-green { --lb-bg: var(--lowi-accent-light-green); }
+.lowi-label--white { --lb-bg: var(--lowi-background-surface-default); }
+/* Fondos oscuros: texto blanco */
+.lowi-label--blue { --lb-bg: var(--lowi-accent-dark-blue); --lb-fg: var(--lowi-foreground-inverse-content-default); }
+.lowi-label--purple { --lb-bg: var(--lowi-accent-purple); --lb-fg: var(--lowi-foreground-inverse-content-default); }
+.lowi-label--green { --lb-bg: var(--lowi-accent-green); --lb-fg: var(--lowi-foreground-inverse-content-default); }
+.lowi-label--red { --lb-bg: var(--lowi-accent-red); --lb-fg: var(--lowi-foreground-inverse-content-default); }
+.lowi-label--black { --lb-bg: var(--lowi-background-inverse-surface-default); --lb-fg: var(--lowi-foreground-inverse-content-default); }
+
+/* Counter label: el número en SemiBold y la unidad en Regular */
+.lowi-counter-label__part { display: inline-flex; gap: var(--lowi-spacing-1); }
+.lowi-counter-label__unit { font-weight: var(--lowi-font-weight-regular); }

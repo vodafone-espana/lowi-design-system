@@ -1,0 +1,51 @@
+/*
+ * Lowi · Text area — campo de varias líneas (Figma › Lowi · Components › Text area).
+ * Mismo lenguaje que Input text: borde por dentro, 1 px → 2 px en hover/foco.
+ * Estados: :hover, :focus-within, .is-error ([aria-invalid]), .is-success.
+ * Las clases .is-hover, .is-focus y .is-active solo sirven para mostrar estados en Storybook.
+ */
+.lowi-textarea { display: flex; flex-direction: column; gap: var(--lowi-spacing-1); width: 100%; max-width: 406px; font-family: var(--lowi-font-family-poppins); }
+.lowi-textarea__head { display: flex; align-items: baseline; gap: var(--lowi-spacing-2); }
+.lowi-textarea__label, .lowi-textarea__control {
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  color: var(--lowi-foreground-content-default);
+}
+.lowi-textarea__required, .lowi-textarea__support {
+  font-size: var(--lowi-paragraph-size-2-font-size);
+  line-height: var(--lowi-paragraph-size-2-line-height);
+  color: var(--lowi-foreground-content-default);
+}
+.lowi-textarea__control {
+  --ta-border: var(--lowi-border-control-default);
+  --ta-border-w: var(--lowi-stroke-sm);
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--lowi-spacing-2) var(--lowi-spacing-3);
+  background: var(--lowi-background-surface-default);
+  border: 0;
+  border-radius: var(--lowi-radius-sm);
+  box-shadow: inset 0 0 0 var(--ta-border-w) var(--ta-border);
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+}
+.lowi-textarea__control::placeholder { color: var(--lowi-foreground-content-secondary); opacity: 1; }
+.lowi-textarea__support { display: flex; align-items: flex-start; gap: var(--lowi-spacing-1); }
+.lowi-textarea__support .lowi-icon { width: var(--lowi-icon-sm); height: var(--lowi-icon-sm); margin-top: 2px; }
+
+/* Estados */
+/* Hover: mismo color que el borde normal, más grueso (igual que Input text) */
+.lowi-textarea__control:hover, .lowi-textarea.is-hover .lowi-textarea__control { --ta-border-w: var(--lowi-stroke-md); }
+.lowi-textarea__control:focus, .lowi-textarea.is-focus .lowi-textarea__control { --ta-border: var(--lowi-border-control-focus); --ta-border-w: var(--lowi-stroke-md); }
+.lowi-textarea.is-active .lowi-textarea__control { --ta-border-w: var(--lowi-stroke-md); }
+.lowi-textarea.is-error .lowi-textarea__control { --ta-border: var(--lowi-status-error); }
+.lowi-textarea.is-error .lowi-textarea__support { color: var(--lowi-foreground-status-error); }
+.lowi-textarea.is-success .lowi-textarea__control { --ta-border: var(--lowi-status-success); }
+.lowi-textarea.is-success .lowi-textarea__support { color: var(--lowi-foreground-status-success); }
+.lowi-textarea.is-error .lowi-textarea__control:focus, .lowi-textarea.is-success .lowi-textarea__control:focus { --ta-border-w: var(--lowi-stroke-md); }
