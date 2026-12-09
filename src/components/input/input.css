@@ -1,0 +1,58 @@
+/*
+ * Lowi · Input text — campo de una línea (Figma › Lowi · Components › Input text).
+ * Estados: :hover, :focus-within, [aria-invalid], .is-success, [disabled]. --inverse = Style=Dark.
+ * Las clases .is-hover, .is-focus y .is-active solo sirven para mostrar estados en Storybook.
+ */
+.lowi-input { display: flex; flex-direction: column; gap: var(--lowi-spacing-1); width: 100%; max-width: 288px; font-family: var(--lowi-font-family-poppins); }
+.lowi-input__label, .lowi-input__control, .lowi-input__prefix {
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+  letter-spacing: var(--lowi-font-letter-spacing);
+}
+.lowi-input__label { color: var(--lowi-foreground-content-default); }
+.lowi-input__field {
+  --in-border: var(--lowi-border-control-default);
+  --in-border-w: var(--lowi-stroke-sm);
+  display: flex; align-items: center; gap: var(--lowi-spacing-2);
+  min-height: var(--lowi-target-min);
+  padding: var(--lowi-spacing-3);
+  background: var(--lowi-background-surface-default);
+  border-radius: var(--lowi-radius-sm);
+  /* el borde va por dentro para que el campo no cambie de tamaño al pasar de 1 a 2 px */
+  box-shadow: inset 0 0 0 var(--in-border-w) var(--in-border);
+}
+.lowi-input__prefix { color: var(--lowi-foreground-content-default); display: inline-flex; align-items: center; gap: var(--lowi-spacing-2); }
+.lowi-input__prefix::after { content: ''; width: var(--lowi-stroke-sm); align-self: stretch; background: var(--in-border); }
+.lowi-input__control { flex: 1; min-width: 0; border: 0; padding: 0; margin: 0; background: transparent; color: var(--lowi-foreground-content-default); outline: none; }
+.lowi-input__control::placeholder { color: var(--lowi-foreground-content-secondary); opacity: 1; }
+.lowi-input .lowi-icon { width: var(--lowi-icon-md); height: var(--lowi-icon-md); color: var(--lowi-foreground-content-default); }
+.lowi-input__support, .lowi-input__error { font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
+.lowi-input__support { color: var(--lowi-foreground-content-secondary); }
+.lowi-input__error { color: var(--lowi-foreground-status-error); }
+
+/* Estados */
+/* Hover: mismo color que el borde normal, más grueso (el gris claro no llega al 3:1 que pide un control) */
+.lowi-input__field:hover, .lowi-input.is-hover .lowi-input__field { --in-border-w: var(--lowi-stroke-md); }
+.lowi-input__field:focus-within, .lowi-input.is-focus .lowi-input__field { --in-border: var(--lowi-border-control-focus); --in-border-w: var(--lowi-stroke-md); }
+.lowi-input.is-active .lowi-input__field { --in-border: var(--lowi-border-control-default); --in-border-w: var(--lowi-stroke-md); }
+.lowi-input.is-error .lowi-input__field { --in-border: var(--lowi-status-error); }
+.lowi-input.is-error .lowi-input__status { color: var(--lowi-foreground-status-error); }
+.lowi-input.is-success .lowi-input__field { --in-border: var(--lowi-status-success); }
+.lowi-input.is-success .lowi-input__status { color: var(--lowi-foreground-status-success); }
+.lowi-input.is-disabled .lowi-input__field { --in-border: var(--lowi-background-action-primary-disabled); --in-border-w: var(--lowi-stroke-sm); }
+.lowi-input.is-disabled .lowi-input__label, .lowi-input.is-disabled .lowi-input__prefix, .lowi-input.is-disabled .lowi-input__control,
+.lowi-input.is-disabled .lowi-input__control::placeholder { color: var(--lowi-foreground-content-disabled); }
+
+/* Sobre fondo negro (Style=Dark) */
+.lowi-input--inverse .lowi-input__label { color: var(--lowi-foreground-content-on-brand); }
+.lowi-input--inverse .lowi-input__field { --in-border: var(--lowi-background-inverse-surface-default); }
+.lowi-input--inverse .lowi-input__field:focus-within, .lowi-input--inverse.is-focus .lowi-input__field { --in-border: var(--lowi-border-inverse-control-focus); }
+.lowi-input--inverse.is-active .lowi-input__field { --in-border: var(--lowi-background-inverse-surface-default); }
+.lowi-input--inverse.is-error .lowi-input__field { --in-border: var(--lowi-background-action-primary-active); --in-border-w: var(--lowi-stroke-md); }
+.lowi-input--inverse.is-error .lowi-input__status { color: var(--lowi-foreground-content-brand); }
+.lowi-input--inverse .lowi-input__error, .lowi-input--inverse .lowi-input__support { color: var(--lowi-foreground-content-on-brand); }
+.lowi-input--inverse.is-success .lowi-input__field { --in-border: var(--lowi-accent-light-green); --in-border-w: var(--lowi-stroke-md); }
+.lowi-input--inverse.is-disabled .lowi-input__label { color: var(--lowi-foreground-inverse-content-secondary); }
+.lowi-input--inverse.is-disabled .lowi-input__prefix, .lowi-input--inverse.is-disabled .lowi-input__control,
+.lowi-input--inverse.is-disabled .lowi-input__control::placeholder { color: var(--lowi-foreground-inverse-content-secondary); }

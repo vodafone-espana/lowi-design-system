@@ -1,0 +1,41 @@
+/*
+ * Lowi · Notifications — aviso en línea (Figma › Lowi · Components › Notifications).
+ * .lowi-notification--info | --error | --warning | --success
+ * Color de estado (Status/*) en la barra lateral y el borde; icono y texto en negro.
+ */
+.lowi-notification {
+  --nt-status: var(--lowi-status-informative);
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  font-family: var(--lowi-font-family-poppins);
+  color: var(--lowi-foreground-content-default);
+}
+.lowi-notification__bar { flex: none; width: var(--lowi-spacing-2); background: var(--nt-status); border-radius: var(--lowi-radius-sm) 0 0 var(--lowi-radius-sm); }
+.lowi-notification__content {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lowi-spacing-3);
+  padding: var(--lowi-spacing-2);
+  background: var(--lowi-background-surface-default);
+  border: var(--lowi-stroke-sm) solid var(--nt-status);
+  border-left: 0;
+  border-radius: 0 var(--lowi-radius-sm) var(--lowi-radius-sm) 0;
+}
+.lowi-notification .lowi-icon { width: var(--lowi-icon-md); height: var(--lowi-icon-md); color: var(--lowi-foreground-content-default); }
+.lowi-notification__body { flex: 1; display: flex; flex-direction: column; gap: var(--lowi-spacing-1); min-width: 0; }
+.lowi-notification__title { margin: 0; font-weight: var(--lowi-font-weight-semibold); font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
+.lowi-notification__text { margin: 0; font-weight: var(--lowi-font-weight-regular); font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
+.lowi-notification__text ul { margin: 0; padding-left: var(--lowi-spacing-4); }
+.lowi-notification__close {
+  flex: none; display: inline-flex; padding: 0; margin: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  border-radius: var(--lowi-radius-xs);
+  /* área táctil mínima sin cambiar el tamaño visual del icono */
+  position: relative;
+}
+.lowi-notification__close::before { content: ''; position: absolute; inset: calc((var(--lowi-target-min) - var(--lowi-icon-md)) / -2); }
+.lowi-notification__close:focus-visible { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-notification--error { --nt-status: var(--lowi-status-error); }
+.lowi-notification--warning { --nt-status: var(--lowi-status-warning); }
+.lowi-notification--success { --nt-status: var(--lowi-status-success); }

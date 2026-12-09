@@ -1,0 +1,5 @@
+/* Lowi · Divider — línea divisoria (Figma › Lowi · Components › Divider). Para separar contenido, no para crear espacio. */
+.lowi-divider { border: 0; margin: 0; flex: none; background: var(--lowi-border-divider-strong); }
+.lowi-divider--horizontal { width: 100%; height: var(--lowi-stroke-sm); }
+.lowi-divider--vertical { width: var(--lowi-stroke-sm); align-self: stretch; min-height: 1em; }
+.lowi-divider--inverse { background: var(--lowi-background-surface-default); }
