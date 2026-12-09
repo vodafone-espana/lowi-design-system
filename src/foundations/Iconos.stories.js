@@ -15,11 +15,48 @@ function groups(kind) {
     if ((kind === 'feature') !== isFeature) continue;
     if (isFeature) parts.shift();
     const name = parts.pop();
+    if (/=/.test(name)) continue; // iconos con estados: se muestran aparte (statefulIcons)
     const group = parts.join(' / ') || 'otros';
     (out[group] ||= []).push({ name, rel: `${group}/${name}`, svg });
   }
   for (const g of Object.values(out)) g.sort((a, b) => a.name.localeCompare(b.name));
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Iconos con estados (en Figma son un set de variantes, p. ej. info / map-marker): «State=Default, Breakpoint=Desktop-map-marker.svg». */
+function statefulIcons() {
+  const out = {};
+  for (const [path, svg] of Object.entries(files)) {
+    const parts = path.replace(/^.*?\/icons\//, '').replace(/\.svg$/, '').split('/').map((p) => p.trim());
+    const file = parts.pop();
+    if (!/=/.test(file)) continue;
+    const folder = parts[parts.length - 1] || '';
+    // Figma exporta «Propiedades-nombre»: se quita el nombre del final
+    const propsText = folder && file.endsWith(`-${folder}`) ? file.slice(0, -(folder.length + 1)) : file;
+    const props = Object.fromEntries(propsText.split(',').map((kv) => kv.trim().split('=')));
+    const name = parts.filter((p) => p.toLowerCase() !== 'feature').join(' / ');
+    (out[name] ||= []).push({ props, svg });
+  }
+  return out;
+}
+
+function statefulSection() {
+  const all = statefulIcons();
+  return Object.entries(all).map(([name, variants]) => {
+    const ORDER = ['Default', 'Hover', 'Selected', 'Active', 'Disabled', 'Desktop', 'Tablet', 'Mobile'];
+    const sortBy = (a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99);
+    const states = [...new Set(variants.map((v) => v.props.State))].sort(sortBy);
+    const bps = [...new Set(variants.map((v) => v.props.Breakpoint))].sort(sortBy);
+    const head = `<tr><th></th>${bps.map((b) => `<th>${esc(b)}</th>`).join('')}</tr>`;
+    const rows = states.map((st) => `<tr><th style="text-align:left">${esc(st)}</th>${bps.map((b) => {
+      const v = variants.find((x) => x.props.State === st && x.props.Breakpoint === b);
+      const size = v ? (v.svg.match(/width="(\d+)"/) || [])[1] : '';
+      return `<td style="padding:12px 24px 12px 0;vertical-align:middle">${v ? `<div style="display:flex;align-items:center;gap:12px">${v.svg}<span class="sb-code">${size} px</span></div>` : '—'}</td>`;
+    }).join('')}</tr>`).join('');
+    return `<h2 style="font-size:18px">${esc(name)} <span class="sb-tag">con estados</span></h2>
+      <p class="sb-lead">En Figma es un set de variantes: State (${states.map(esc).join(', ')}) · Breakpoint (${bps.map(esc).join(', ')}). Se usa a su tamaño propio, no con los tokens Icon/feature-*.</p>
+      <table class="sb-table" style="width:auto">${head}${rows}</table>`;
+  }).join('');
 }
 
 function page({ kind, size, filtro }) {
@@ -47,7 +84,8 @@ function page({ kind, size, filtro }) {
     }).join('');
     return `<h2 style="font-size:18px">${esc(group)} <span class="sb-muted" style="font-size:13px;font-weight:400">${list.length}</span></h2><div class="sb-row" style="gap:8px">${cells}</div>`;
   }).join('');
-  return `<div class="sb-page"><h2>${title}</h2><p class="sb-lead">${lead}</p>${sections}</div>`;
+  const extra = kind === 'feature' && !q ? statefulSection() : '';
+  return `<div class="sb-page"><h2>${title}</h2><p class="sb-lead">${lead}</p>${sections}${extra}</div>`;
 }
 
 export default {
