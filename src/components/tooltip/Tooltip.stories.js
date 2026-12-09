@@ -4,7 +4,7 @@ import { createTooltip, createInfoTooltip, ARROWS } from './tooltip.js';
 export default {
   title: 'Componentes/Tooltip',
   render: (args) => createTooltip(args),
-  args: { text: 'Precio final con IVA incluido', style: 'Light', arrow: 'Down-center' },
+  args: { text: 'Mensaje breve del tooltip', style: 'Light', arrow: 'Down-center' },
   argTypes: {
     text: { control: 'text', description: 'Mensaje breve: una o dos líneas' },
     style: { control: 'inline-radio', options: ['Light', 'Dark'], description: 'Light = caja gris oscura (fondos claros) · Dark = caja blanca (fondos oscuros)' },
@@ -31,7 +31,7 @@ export const Flechas = {
       for (const arrow of ARROWS) {
         const wrap = document.createElement('div');
         wrap.innerHTML = `<div class="sb-label">${style} · ${arrow}</div>`;
-        wrap.append(createTooltip({ style, arrow, text: 'Precio final con IVA incluido' }));
+        wrap.append(createTooltip({ style, arrow, text: 'Mensaje breve del tooltip' }));
         box.append(wrap);
       }
       page.append(box);
@@ -46,8 +46,8 @@ export const EnUso = {
     const p = document.createElement('div');
     p.className = 'sb-page';
     p.style.cssText = 'padding:120px 24px 24px;display:flex;align-items:center;gap:4px';
-    p.innerHTML = '<span>Tarifa Fibra 1 Gb · 30 €/mes</span>';
-    p.append(createInfoTooltip({ text: 'Precio final con IVA incluido. Sin permanencia.' }));
+    p.innerHTML = '<span>Texto con información adicional</span>';
+    p.append(createInfoTooltip({ text: 'Mensaje breve que aclara el término.' }));
     return p;
   },
   parameters: { controls: { disable: true }, docs: { description: { story: 'Pasa el ratón por el icono o llega con Tab: aparece el tooltip. Escape lo cierra.' } } },

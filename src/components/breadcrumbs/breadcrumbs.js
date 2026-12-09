@@ -7,7 +7,7 @@ import { icon } from '../icons.js';
  *   Con más de 6 niveles se muestran el primero, «…» y los 5 últimos; «…» despliega la ruta completa.
  *   mobile: fuerza la vista de Tablet/Mobile (solo para documentar; en uso real la da el ancho de pantalla).
  */
-export function createBreadcrumbs({ items = [{ text: 'Inicio', href: '#' }, { text: 'Fibra y móvil', href: '#' }, { text: 'Fibra 1 Gb + 2 líneas' }], style = 'Light', mobile = false } = {}) {
+export function createBreadcrumbs({ items = [{ text: 'Inicio', href: '#' }, { text: 'Nivel 2', href: '#' }, { text: 'Página actual' }], style = 'Light', mobile = false } = {}) {
   const nav = document.createElement('nav');
   nav.className = ['lowi-breadcrumbs', style === 'Dark' && 'lowi-breadcrumbs--inverse', mobile && 'is-mobile'].filter(Boolean).join(' ');
   nav.setAttribute('aria-label', 'Estás en');

@@ -39,6 +39,6 @@ export const ConContenido = {
   parameters: { controls: { disable: true } },
   render: () => createTabs({
     items: ['Fibra', 'Móvil', 'Fibra + móvil'],
-    panels: ['Tarifas solo de fibra, de 300 Mb a 1 Gb.', 'Tarifas de móvil con datos ilimitados o por gigas.', 'Combina fibra y móvil y ahorra cada mes.'],
+    panels: ['Contenido de la pestaña Fibra.', 'Contenido de la pestaña Móvil.', 'Contenido de la pestaña Fibra + móvil.'],
   }),
 };

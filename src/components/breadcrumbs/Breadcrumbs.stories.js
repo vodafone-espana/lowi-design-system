@@ -1,7 +1,7 @@
 import './breadcrumbs.css';
 import { createBreadcrumbs } from './breadcrumbs.js';
 
-const LEVELS = ['Inicio', 'Particulares', 'Fibra y móvil', 'Tarifas', 'Fibra 1 Gb', 'Fibra 1 Gb + 2 líneas', 'Condiciones', 'Detalle de la oferta'];
+const LEVELS = ['Inicio', 'Nivel 2', 'Nivel 3', 'Nivel 4', 'Nivel 5', 'Nivel 6', 'Nivel 7', 'Nivel 8'];
 const trail = (n) => LEVELS.slice(0, n).map((text, i) => (i === n - 1 ? { text } : { text, href: '#' }));
 
 export default {

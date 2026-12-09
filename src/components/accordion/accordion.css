@@ -1,0 +1,103 @@
+/*
+ * Lowi · Accordions (Figma › Lowi · Components › Accordions).
+ * .lowi-accordion + tipo: --item (Accordion list item) · --single · --box · --card  ·  --inverse = Style=Dark
+ * .lowi-accordion-list (Accordion list) · .lowi-accordion-card-list (Accordion card list)
+ * Abierto = [aria-expanded="true"] en el botón; el contenido es una región con [hidden] cuando está cerrado.
+ */
+.lowi-accordion {
+  --ac-fg: var(--lowi-foreground-content-default);
+  --ac-line: var(--lowi-border-divider-default);
+  --ac-gap: var(--lowi-spacing-5);
+  font-family: var(--lowi-font-family-poppins);
+  letter-spacing: var(--lowi-font-letter-spacing);
+  color: var(--ac-fg);
+  padding-bottom: var(--ac-gap);
+  border-bottom: var(--lowi-stroke-sm) solid var(--ac-line);
+}
+.lowi-accordion__heading { margin: 0; font: inherit; }
+.lowi-accordion__trigger {
+  display: flex; align-items: center; gap: var(--ac-gap);
+  width: 100%; margin: 0; padding: 0 var(--lowi-spacing-5);
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  font-family: inherit; letter-spacing: inherit;
+  font-weight: var(--lowi-font-weight-semibold);
+  font-size: var(--lowi-paragraph-size-4-font-size);
+  line-height: var(--lowi-paragraph-size-4-line-height);
+  border-radius: var(--lowi-radius-sm);
+}
+.lowi-accordion__trigger:focus-visible { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
+.lowi-accordion__title { flex: 1; min-width: 0; }
+.lowi-accordion__chevron { width: var(--lowi-icon-lg); height: var(--lowi-icon-lg); transition: transform 0.2s; }
+.lowi-accordion__trigger[aria-expanded='true'] .lowi-accordion__chevron { transform: rotate(180deg); }
+.lowi-accordion__panel {
+  margin-top: var(--ac-gap);
+  padding: 0 var(--lowi-spacing-5);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-4-font-size);
+  line-height: var(--lowi-paragraph-size-4-line-height);
+}
+.lowi-accordion__panel > :first-child { margin-top: 0; }
+.lowi-accordion__panel > :last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .lowi-accordion__chevron { transition: none; } }
+
+/* Accordion list item · Dark */
+.lowi-accordion--inverse { --ac-fg: var(--lowi-foreground-inverse-content-default); --ac-line: var(--lowi-border-inverse-divider-strong); }
+.lowi-accordion--inverse .lowi-accordion__trigger:focus-visible { outline-color: var(--lowi-border-inverse-control-focus); }
+
+/* Accordion single: sin padding lateral, título Regular, separación 16 */
+.lowi-accordion--single { --ac-gap: var(--lowi-spacing-4); }
+.lowi-accordion--single .lowi-accordion__trigger { padding: 0; font-weight: var(--lowi-font-weight-regular); }
+.lowi-accordion--single .lowi-accordion__panel { padding: 0; }
+
+/* Accordion box: caja negra, sin línea */
+.lowi-accordion--box {
+  --ac-fg: var(--lowi-foreground-inverse-content-default);
+  --ac-gap: var(--lowi-spacing-4);
+  padding: var(--lowi-spacing-2) var(--lowi-spacing-4);
+  border: 0;
+  border-radius: var(--lowi-radius-md);
+  background: var(--lowi-background-inverse-surface-default);
+}
+.lowi-accordion--box .lowi-accordion__trigger, .lowi-accordion--box .lowi-accordion__panel { padding: 0; }
+.lowi-accordion--box .lowi-accordion__trigger:focus-visible { outline-color: var(--lowi-border-inverse-control-focus); }
+@media (max-width: 1023px) { .lowi-accordion--box { padding-block: var(--lowi-spacing-3); } }
+
+/* Accordion card: tienda o punto de atención */
+.lowi-accordion--card { background: var(--lowi-background-surface-default); padding-top: var(--lowi-spacing-4); }
+.lowi-accordion--card .lowi-accordion__trigger { gap: var(--lowi-spacing-3); align-items: flex-start; }
+.lowi-accordion__subtitle {
+  display: block;
+  color: var(--lowi-foreground-content-secondary);
+  font-weight: var(--lowi-font-weight-regular);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+}
+.lowi-accordion--card .lowi-accordion__panel {
+  display: flex; flex-direction: column; gap: var(--lowi-spacing-2);
+  font-size: var(--lowi-paragraph-size-3-font-size);
+  line-height: var(--lowi-paragraph-size-3-line-height);
+}
+.lowi-accordion--card .lowi-accordion__panel[hidden] { display: none; }
+.lowi-accordion__panel p { margin: 0; }
+.lowi-accordion__hours-title { font-weight: var(--lowi-font-weight-semibold); }
+.lowi-accordion__hours { display: grid; grid-template-columns: max-content 1fr; column-gap: var(--lowi-spacing-1); row-gap: var(--lowi-spacing-2); margin: 0; color: var(--lowi-foreground-content-secondary); }
+.lowi-accordion__hours dt, .lowi-accordion__hours dd { margin: 0; }
+@media (max-width: 767px) {
+  .lowi-accordion--card .lowi-accordion__trigger { font-size: var(--lowi-paragraph-size-3-font-size); line-height: var(--lowi-paragraph-size-3-line-height); }
+}
+
+/* Accordion list: caja redondeada con varios Accordion list item */
+.lowi-accordion-list {
+  display: flex; flex-direction: column; gap: var(--lowi-spacing-5);
+  padding: var(--lowi-spacing-5) 0;
+  border: var(--lowi-stroke-sm) solid var(--lowi-border-divider-default);
+  border-radius: var(--lowi-radius-lg);
+  background: var(--lowi-background-surface-default);
+}
+.lowi-accordion-list > .lowi-accordion:last-child { padding-bottom: 0; border-bottom: 0; }
+.lowi-accordion-list--inverse { background: var(--lowi-background-inverse-surface-default); border-color: var(--lowi-border-divider-default); }
+.lowi-accordion-list--inverse > .lowi-accordion { --ac-line: var(--lowi-border-divider-strong); }
+
+/* Accordion card list */
+.lowi-accordion-card-list { border: var(--lowi-stroke-sm) solid var(--lowi-border-divider-default); border-radius: var(--lowi-radius-md); overflow: hidden; }
+.lowi-accordion-card-list > .lowi-accordion:last-child { border-bottom: 0; }

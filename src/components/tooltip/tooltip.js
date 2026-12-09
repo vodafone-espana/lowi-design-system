@@ -7,7 +7,7 @@ let n = 0;
  * @param {{text?:string, style?:'Light'|'Dark', arrow?:string|null}} p
  *   style: Light = caja gris oscura, para fondos claros · Dark = caja blanca, para fondos oscuros
  */
-export function createTooltip({ text = 'Precio final con IVA incluido', style = 'Light', arrow = 'Down-center' } = {}) {
+export function createTooltip({ text = 'Mensaje breve del tooltip', style = 'Light', arrow = 'Down-center' } = {}) {
   const el = document.createElement('div');
   el.className = ['lowi-tooltip', style === 'Dark' && 'lowi-tooltip--dark'].filter(Boolean).join(' ');
   el.setAttribute('role', 'tooltip');
@@ -42,7 +42,7 @@ export function attachTooltip(trigger, { text, style = 'Light', placement = 'top
 }
 
 /** Botón de información (icono) con tooltip: el caso más habitual. */
-export function createInfoTooltip({ text = 'Precio final con IVA incluido', label = 'Más información', style = 'Light', placement = 'top' } = {}) {
+export function createInfoTooltip({ text = 'Mensaje breve del tooltip', label = 'Más información', style = 'Light', placement = 'top' } = {}) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'lowi-tooltip-trigger';
