@@ -41,16 +41,16 @@
 .lowi-input.is-error .lowi-input__status { color: var(--lowi-foreground-status-error); }
 .lowi-input.is-success .lowi-input__field { --in-border: var(--lowi-status-success); }
 .lowi-input.is-success .lowi-input__status { color: var(--lowi-foreground-status-success); }
-.lowi-input.is-disabled .lowi-input__field { --in-border: var(--lowi-background-action-primary-disabled); --in-border-w: var(--lowi-stroke-sm); }
+.lowi-input.is-disabled .lowi-input__field { --in-border: var(--lowi-border-divider-default); --in-border-w: var(--lowi-stroke-sm); }
 .lowi-input.is-disabled .lowi-input__label, .lowi-input.is-disabled .lowi-input__prefix, .lowi-input.is-disabled .lowi-input__control,
 .lowi-input.is-disabled .lowi-input__control::placeholder { color: var(--lowi-foreground-content-disabled); }
 
 /* Sobre fondo negro (Style=Dark) */
 .lowi-input--inverse .lowi-input__label { color: var(--lowi-foreground-content-on-brand); }
-.lowi-input--inverse .lowi-input__field { --in-border: var(--lowi-background-inverse-surface-default); }
+.lowi-input--inverse .lowi-input__field { --in-border: var(--lowi-border-inverse-control-default); }
 .lowi-input--inverse .lowi-input__field:focus-within, .lowi-input--inverse.is-focus .lowi-input__field { --in-border: var(--lowi-border-inverse-control-focus); }
-.lowi-input--inverse.is-active .lowi-input__field { --in-border: var(--lowi-background-inverse-surface-default); }
-.lowi-input--inverse.is-error .lowi-input__field { --in-border: var(--lowi-background-action-primary-active); --in-border-w: var(--lowi-stroke-md); }
+.lowi-input--inverse.is-active .lowi-input__field { --in-border: var(--lowi-border-inverse-control-default); }
+.lowi-input--inverse.is-error .lowi-input__field { --in-border: var(--lowi-status-error); --in-border-w: var(--lowi-stroke-md); }
 .lowi-input--inverse.is-error .lowi-input__status { color: var(--lowi-foreground-content-brand); }
 .lowi-input--inverse .lowi-input__error, .lowi-input--inverse .lowi-input__support { color: var(--lowi-foreground-content-on-brand); }
 .lowi-input--inverse.is-success .lowi-input__field { --in-border: var(--lowi-accent-light-green); --in-border-w: var(--lowi-stroke-md); }

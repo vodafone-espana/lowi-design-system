@@ -5,7 +5,7 @@
  * .lowi-tooltip-anchor: envuelve el disparador y coloca el tooltip encima (o debajo con data-placement="bottom").
  */
 .lowi-tooltip {
-  --tt-bg: var(--lowi-foreground-content-secondary);
+  --tt-bg: var(--lowi-background-inverse-surface-raised);
   --tt-fg: var(--lowi-foreground-inverse-content-default);
   --tt-arrow: 16px;
   position: relative;
@@ -25,7 +25,7 @@
   /* drop-shadow para que la sombra Shadow/Center también rodee la flecha */
   filter: drop-shadow(var(--lowi-shadow-center-x) var(--lowi-shadow-center-y) calc(var(--lowi-shadow-center-blur) / 2) var(--lowi-shadow-center-color));
 }
-.lowi-tooltip--dark { --tt-bg: var(--lowi-foreground-inverse-content-default); --tt-fg: var(--lowi-foreground-content-default); }
+.lowi-tooltip--dark { --tt-bg: var(--lowi-background-surface-default); --tt-fg: var(--lowi-foreground-content-default); }
 
 /* Flecha: un cuadrado girado del mismo color que la caja */
 .lowi-tooltip[data-arrow]::before {

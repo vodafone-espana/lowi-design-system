@@ -25,4 +25,4 @@
 /* Box=On: la opción va en una caja con borde */
 .lowi-radio--box .lowi-radio__row { display: flex; padding: var(--lowi-spacing-4); border: var(--lowi-stroke-sm) solid var(--lowi-border-divider-default); }
 .lowi-radio--box .lowi-radio__row:has(.lowi-radio__input:checked) { border-color: var(--lowi-border-divider-strong); }
-.lowi-radio--box .lowi-radio__row:has(.lowi-radio__input:disabled) { border-color: var(--lowi-background-action-primary-disabled); }
+.lowi-radio--box .lowi-radio__row:has(.lowi-radio__input:disabled) { border-color: var(--lowi-border-divider-default); }

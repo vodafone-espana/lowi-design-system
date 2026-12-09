@@ -9,7 +9,7 @@
   width: 52px;
   height: 32px;
   padding: 0;
-  border: var(--lowi-stroke-md) solid var(--lowi-background-action-primary-default);
+  border: var(--lowi-stroke-md) solid var(--lowi-border-control-default);
   border-radius: var(--lowi-radius-xl);
   background: var(--lowi-background-surface-default);
   cursor: pointer;
@@ -31,6 +31,6 @@
 .lowi-toggle[aria-checked='true']::after { left: calc(100% - var(--lowi-icon-lg) - var(--lowi-spacing-1) + var(--lowi-stroke-md)); background: var(--lowi-background-surface-default); }
 .lowi-toggle:focus-visible { outline: var(--lowi-focus-ring-width) solid var(--lowi-border-control-focus); outline-offset: var(--lowi-focus-ring-offset); }
 .lowi-toggle:disabled { cursor: not-allowed; }
-.lowi-toggle:disabled:not([aria-checked='true']) { background: var(--lowi-background-surface-subtle); border-color: var(--lowi-background-action-primary-disabled); }
+.lowi-toggle:disabled:not([aria-checked='true']) { background: var(--lowi-background-surface-subtle); border-color: var(--lowi-border-divider-default); }
 .lowi-toggle:disabled:not([aria-checked='true'])::after { background: var(--lowi-background-action-primary-disabled); }
 .lowi-toggle:disabled[aria-checked='true'] { opacity: var(--lowi-opacity-disabled); }

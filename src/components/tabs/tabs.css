@@ -37,11 +37,11 @@
   border-radius: var(--lowi-radius-xl);
   background: var(--lowi-background-surface-default);
 }
-.lowi-tabs--main .lowi-tabs__tab[aria-selected='true'] { background: var(--lowi-background-action-primary-active); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tabs--main .lowi-tabs__tab[aria-selected='true'] { background: var(--lowi-background-action-primary-active); color: var(--lowi-foreground-action-primary-active); }
 @media (hover: hover) {
-  .lowi-tabs--main .lowi-tabs__tab[aria-selected='false']:hover { background: var(--lowi-border-control-focus); color: var(--lowi-foreground-inverse-content-default); }
+  .lowi-tabs--main .lowi-tabs__tab[aria-selected='false']:hover { background: var(--lowi-background-action-primary-hover); color: var(--lowi-foreground-action-primary-hover); }
 }
-.lowi-tabs--main .lowi-tabs__tab.is-hover { background: var(--lowi-border-control-focus); color: var(--lowi-foreground-inverse-content-default); }
+.lowi-tabs--main .lowi-tabs__tab.is-hover { background: var(--lowi-background-action-primary-hover); color: var(--lowi-foreground-action-primary-hover); }
 @media (max-width: 1023px) {
   .lowi-tabs--main .lowi-tabs__tab { min-width: 110px; }
 }
@@ -52,15 +52,16 @@
   --ts-fg: var(--lowi-foreground-content-default);
   --ts-border: var(--lowi-border-divider-strong);
   --ts-bg-on: var(--lowi-background-action-primary-default);
-  --ts-fg-on: var(--lowi-foreground-inverse-content-default);
+  --ts-fg-on: var(--lowi-foreground-action-primary-default);
   --ts-border-on: var(--lowi-border-divider-strong);
 }
 .lowi-tabs--secondary.lowi-tabs--inverse {
   --ts-bg: var(--lowi-background-inverse-action-primary-default);
-  --ts-border: var(--lowi-foreground-inverse-content-secondary);
+  --ts-fg: var(--lowi-foreground-inverse-action-primary-default);
+  --ts-border: var(--lowi-border-divider-default);
   --ts-bg-on: var(--lowi-background-action-primary-active);
-  --ts-fg-on: var(--lowi-foreground-content-on-brand);
-  --ts-border-on: var(--lowi-foreground-content-brand);
+  --ts-fg-on: var(--lowi-foreground-action-primary-active);
+  --ts-border-on: transparent; /* sin borde: el fondo rojo ya delimita la pestaña */
 }
 .lowi-tabs--secondary .lowi-tabs__list { display: inline-flex; padding: var(--lowi-spacing-1); }
 .lowi-tabs--secondary .lowi-tabs__tab {
