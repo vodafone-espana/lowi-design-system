@@ -19,8 +19,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--lowi-spacing-2);
-  min-height: var(--lowi-target-min);
-  padding: var(--lowi-spacing-3) var(--lowi-spacing-6);
+  box-sizing: border-box;
+  min-height: var(--lowi-target-min); /* Figma: 44 px de alto, borde incluido */
+  padding: var(--lowi-spacing-2) var(--lowi-spacing-6);
   border: var(--lowi-stroke-md) solid var(--btn-border);
   border-radius: var(--lowi-radius-pill);
   background: var(--btn-bg);

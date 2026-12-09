@@ -26,7 +26,7 @@
 /* Solo el icono de estado y el de cerrar: el chevron del enlace toma el color del Textlink (rojo en hover) */
 .lowi-notification__content > .lowi-icon, .lowi-notification__close .lowi-icon { width: var(--lowi-icon-md); height: var(--lowi-icon-md); color: var(--lowi-foreground-content-default); }
 .lowi-notification__body { flex: 1; display: flex; flex-direction: column; gap: var(--lowi-spacing-1); min-width: 0; }
-.lowi-notification__title { margin: 0; font-weight: var(--lowi-font-weight-semibold); font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
+.lowi-notification__title { margin: 0; font-weight: var(--lowi-font-weight-semibold); font-size: var(--lowi-paragraph-size-3-font-size); line-height: var(--lowi-paragraph-size-3-line-height); }
 .lowi-notification__text { margin: 0; font-weight: var(--lowi-font-weight-regular); font-size: var(--lowi-paragraph-size-2-font-size); line-height: var(--lowi-paragraph-size-2-line-height); }
 .lowi-notification__text ul { margin: 0; padding-left: var(--lowi-spacing-4); }
 .lowi-notification__close {
